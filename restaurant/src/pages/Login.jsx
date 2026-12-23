@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 
 import {
@@ -12,7 +12,8 @@ const Login = () => {
 
     const [formData, setFormData] = useState({
         email: "",
-        password: ""
+        password: "",
+        role: "restaurant"
     });
 
     const [message, setMessage] = useState("");
@@ -40,11 +41,6 @@ const Login = () => {
                 await loginRestaurant(
                     formData
                 );
-
-            console.log(
-                "Restaurant login:",
-                data
-            );
 
             if (
                 data.user.role !==
@@ -123,6 +119,10 @@ const Login = () => {
                 </button>
 
             </form>
+
+            <p className="auth-footer">
+                New restaurant? <Link to="/register">Register your restaurant</Link>
+            </p>
 
         </div>
         </>

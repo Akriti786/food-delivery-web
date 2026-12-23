@@ -22,6 +22,7 @@ const Dashboard = () => {
     const fetchOrders = async () => {
 
         try {
+            setError("");
 
             const data =
                 await getRestaurantOrders();
@@ -57,6 +58,10 @@ const Dashboard = () => {
     useEffect(() => {
 
         fetchOrders();
+
+        const refreshInterval = window.setInterval(fetchOrders, 10000);
+
+        return () => window.clearInterval(refreshInterval);
 
     }, []);
 

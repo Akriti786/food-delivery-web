@@ -10,3 +10,9 @@ export const getAdminDashboard =
 
         return response.data;
     };
+
+export const createAdminUser = async (adminData) => {
+    const response = await api.post("/admin/users", adminData);
+
+    return response.data;
+};

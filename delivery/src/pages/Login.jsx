@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { loginDelivery } from "../api/authApi.js";
 
@@ -9,7 +9,8 @@ const Login = () => {
 
     const [formData, setFormData] = useState({
         email: "",
-        password: ""
+        password: "",
+        role: "delivery"
     });
 
     const [message, setMessage] = useState("");
@@ -29,8 +30,6 @@ const Login = () => {
         try {
 
             const data = await loginDelivery(formData);
-
-            console.log("Delivery login:", data);
 
             if (data.user.role !== "delivery") {
 
@@ -95,6 +94,9 @@ const Login = () => {
 
             </form>
 
+            <p className="auth-footer">
+                New delivery partner? <Link to="/register">Sign up</Link>
+            </p>
         </div>
     );
 };

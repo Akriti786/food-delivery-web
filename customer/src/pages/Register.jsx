@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { registerUser } from "../api/authApi.js";
 
@@ -34,8 +34,6 @@ const Register = () => {
 
             const data = await registerUser(formData);
 
-            console.log("Register response:", data);
-
             setMessage(data.message);
 
             setTimeout(() => {
@@ -59,7 +57,7 @@ const Register = () => {
     return (
         <div className="auth-container">
 
-            <h2>Create Account</h2>
+            <h2>Create a Customer Account</h2>
 
             {message && (
                 <p>{message}</p>
@@ -73,6 +71,7 @@ const Register = () => {
                     placeholder="Name"
                     value={formData.name}
                     onChange={handleChange}
+                    required
                 />
 
                 <input
@@ -81,6 +80,7 @@ const Register = () => {
                     placeholder="Email"
                     value={formData.email}
                     onChange={handleChange}
+                    required
                 />
 
                 <input
@@ -89,6 +89,8 @@ const Register = () => {
                     placeholder="Password"
                     value={formData.password}
                     onChange={handleChange}
+                    minLength="8"
+                    required
                 />
 
                 <input
@@ -99,12 +101,19 @@ const Register = () => {
                     onChange={handleChange}
                 />
 
+                <p className="auth-footer">
+                    Restaurant and delivery partner accounts are created in their respective portals.
+                </p>
+
                 <button type="submit">
-                    Register
+                    Create account
                 </button>
 
             </form>
 
+            <p className="auth-footer">
+                Already have an account? <Link to="/login">Log in</Link>
+            </p>
         </div>
     );
 };

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { loginUser } from "../api/authApi.js";
 
@@ -9,7 +9,8 @@ const Login = () => {
 
     const [formData, setFormData] = useState({
         email: "",
-        password: ""
+        password: "",
+        role: "customer"
     });
 
     const [message, setMessage] = useState("");
@@ -32,15 +33,8 @@ const Login = () => {
 
             const data = await loginUser(formData);
 
-            console.log("Login response:", data);
-
-            // Save JWT token
             localStorage.setItem("token", data.token);
-
-            // Save user information
-            localStorage.setItem("user",
-                JSON.stringify(data.user)
-            );
+            localStorage.setItem("user", JSON.stringify(data.user));
 
             setMessage("Login successful");
 
@@ -65,7 +59,7 @@ const Login = () => {
     return (
         <div className="auth-container">
 
-            <h2>Login</h2>
+            <h2>Customer Login</h2>
 
             {message && (
                 <p>{message}</p>
@@ -79,6 +73,7 @@ const Login = () => {
                     placeholder="Email"
                     value={formData.email}
                     onChange={handleChange}
+                    required
                 />
 
                 <input
@@ -87,6 +82,7 @@ const Login = () => {
                     placeholder="Password"
                     value={formData.password}
                     onChange={handleChange}
+                    required
                 />
 
                 <button type="submit">
@@ -95,6 +91,9 @@ const Login = () => {
 
             </form>
 
+            <p className="auth-footer">
+                New to AkrGo? <Link to="/register">Create a customer account</Link>
+            </p>
         </div>
     );
 };

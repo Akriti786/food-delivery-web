@@ -62,9 +62,10 @@ const Navbar = () => {
                     )}
 
                     {!token && (
-                        <Link to="/login">
-                            Login
-                        </Link>
+                        <>
+                            <Link to="/login">Login</Link>
+                            <Link to="/register">Sign up</Link>
+                        </>
                     )}
 
                 </div>

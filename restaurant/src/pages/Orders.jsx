@@ -23,6 +23,7 @@ const Orders = () => {
     const fetchOrders = async () => {
 
         try {
+            setError("");
 
             const data =
                 await getRestaurantOrders();
@@ -59,6 +60,10 @@ const Orders = () => {
     useEffect(() => {
 
         fetchOrders();
+
+        const refreshInterval = window.setInterval(fetchOrders, 10000);
+
+        return () => window.clearInterval(refreshInterval);
 
     }, []);
 

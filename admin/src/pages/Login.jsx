@@ -11,7 +11,8 @@ const Login = () => {
 
     const [formData, setFormData] = useState({
         email: "",
-        password: ""
+        password: "",
+        role: "admin"
     });
 
     const [message, setMessage] = useState("");
@@ -103,6 +104,7 @@ const Login = () => {
                     placeholder="Email"
                     value={formData.email}
                     onChange={handleChange}
+                    required
                 />
 
                 <input
@@ -111,6 +113,7 @@ const Login = () => {
                     placeholder="Password"
                     value={formData.password}
                     onChange={handleChange}
+                    required
                 />
 
                 <button type="submit">
@@ -118,6 +121,10 @@ const Login = () => {
                 </button>
 
             </form>
+
+            <p className="auth-footer">
+                The first admin is created from the backend using <code>npm run admin:create</code>.
+            </p>
 
         </div>
     );
